@@ -89,6 +89,7 @@ eval ${cmd} &>> ${odir}/client.log.${instance}
 
 
 echo "$(date) -- finished ${instance}"
+cat ${odir}/client.log.${instance}
 
 } &
 
