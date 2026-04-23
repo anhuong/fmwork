@@ -11,6 +11,13 @@ while [[ ${#} -gt 0 ]]; do
              --multi ) shift; multi=${1}     ;;
              --seq   )        seq=1          ;;
          *           )
+            echo "FOOBAR"
+            echo $arg
+            echo $1
+            echo ${#}
+            echo ${#[@]}
+            echo ${#[@]:1}
+
             if [[ "${1}" == {* ]]; then
                 args+=("'${1}'")
             else
