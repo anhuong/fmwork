@@ -3,6 +3,19 @@
 envs=()
 args=()
 seq=0
+in_dict="false"
+
+all_inputs=("$@")
+echo "ALL INPUTS: ${all_inputs[@]}"
+json="${all_inputs#*\{}"
+json="{${json%%\}*}}"
+echo "JSON: $json"
+
+json_single_dict="${all_inputs#*\{}"
+json_single_dict="{${json_single_dict%%--*}}"
+json_single_dict="{${json_single_dict%%\}*}}"
+echo "json_single_dict: $json_single_dict"
+
 while [[ ${#} -gt 0 ]]; do
     arg=${1}; case ${arg} in
         -m | --model ) shift; model=${1}     ;;
@@ -12,16 +25,23 @@ while [[ ${#} -gt 0 ]]; do
              --seq   )        seq=1          ;;
          *           )
             echo "FOOBAR"
-            echo $arg
             echo $1
             echo ${#}
-            echo ${#[@]}
-            echo ${#[@]:1}
 
-            if [[ "${1}" == {* ]]; then
-                args+=("'${1}'")
+            if [[ $in_dict == "false" ]]; then
+                if [[ "${1}" == {* ]]; then
+                    json_single_dict="${all_inputs#*\{}"
+                    json_single_dict="{${json_single_dict%%--*}}"
+                    json_single_dict="{${json_single_dict%%\}*}}"
+                    args+=("'${json_single_dict}'")
+                    in_dict="true"
+                else
+                    args+=("${1}")
+                fi
             else
-                args+=("${1}")
+               if [[ "${1}" == *} ]]; then
+                    in_dict="false"
+                fi
             fi
             ;;
     esac; shift
